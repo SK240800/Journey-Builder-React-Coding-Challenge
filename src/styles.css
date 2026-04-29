@@ -1,0 +1,225 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.header,
+.panel,
+.card,
+.modal {
+  border: 1px solid #d9d9d9;
+  background: #fff;
+}
+
+.header,
+.panel,
+.modal {
+  padding: 16px;
+}
+
+.header,
+.stack,
+.group {
+  display: grid;
+  gap: 12px;
+}
+
+.layout,
+.modal-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.layout {
+  grid-template-columns: 280px 1fr;
+}
+
+.modal-grid {
+  grid-template-columns: 1fr 260px;
+  margin: 16px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.row--gap {
+  justify-content: flex-start;
+}
+
+.row--end {
+  justify-content: flex-end;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card,
+.item,
+.input,
+.button,
+.toggle,
+.notice,
+.pill {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+}
+
+.card,
+.notice {
+  padding: 12px;
+}
+
+.item,
+.button,
+.toggle {
+  padding: 10px 12px;
+  background: #fff;
+  color: #111;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.item__name,
+.item__meta {
+  display: block;
+}
+
+.item__meta {
+  margin-top: 4px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.item--active,
+.button--primary,
+.toggle--on {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+}
+
+.pill,
+.notice {
+  background: #f5f5f5;
+}
+
+.pill {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.muted,
+.small {
+  color: #666;
+}
+
+.small {
+  margin: 0;
+  font-size: 14px;
+}
+
+.item--active .muted {
+  color: #e5e5e5;
+}
+
+.field-header {
+  align-items: flex-start;
+}
+
+.field-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.field-name,
+.field-text,
+.notice {
+  overflow-wrap: anywhere;
+}
+
+.notice,
+.scroll {
+  overflow: auto;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  display: grid;
+  place-items: center;
+}
+
+.modal {
+  width: min(900px, 100%);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 16px;
+  }
+
+  .layout,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
