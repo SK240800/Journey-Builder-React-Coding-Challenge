@@ -84,10 +84,6 @@ export function useJourneyBuilder() {
       result.data.sourceProviderIds ?? ['dependency', 'global'],
     );
   }, [formList, result, selectedForm, upstreamForms]);
-  const mappedCount = useMemo(
-    () => selectedForm?.fields.filter((field) => selectedForm.prefill[field.id]).length ?? 0,
-    [selectedForm],
-  );
 
   function updateForm(formId: string, updater: (form: JourneyForm) => JourneyForm) {
     setForms((current) => {
@@ -140,7 +136,6 @@ export function useJourneyBuilder() {
     error,
     formList,
     isLoading: !result && !error,
-    mappedCount,
     openMapping,
     result,
     saveMapping,
@@ -148,6 +143,5 @@ export function useJourneyBuilder() {
     selectForm: setSelectedFormId,
     sourceSections,
     togglePrefill,
-    upstreamCount: upstreamForms.length,
   };
 }

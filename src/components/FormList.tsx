@@ -1,14 +1,11 @@
-import { getOutgoingFormIds, getUpstreamForms } from '../domain/graph';
-import type { JourneyEdge, JourneyForm } from '../types';
+import type { JourneyForm } from '../types';
 
 export function FormList({
   forms,
-  edges,
   selectedFormId,
   onSelect,
 }: {
   forms: JourneyForm[];
-  edges: JourneyEdge[];
   selectedFormId: string;
   onSelect: (formId: string) => void;
 }) {
@@ -24,10 +21,6 @@ export function FormList({
             type="button"
           >
             <strong className="item__name">{form.name}</strong>
-            <span className="item__meta muted">
-              {form.fields.length} fields · {getUpstreamForms(forms, edges, form.id).length} up ·{' '}
-              {getOutgoingFormIds(edges, form.id).length} down
-            </span>
           </button>
         ))}
       </div>

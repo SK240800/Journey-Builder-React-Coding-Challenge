@@ -26,12 +26,9 @@ function extractGraphPath(baseUrl: string) {
 
   const tenantId = import.meta.env.VITE_TENANT_ID?.trim() || DEFAULT_TENANT_ID;
   const actionBlueprintId = import.meta.env.VITE_ACTION_BLUEPRINT_ID?.trim() || DEFAULT_ACTION_BLUEPRINT_ID;
-  const blueprintVersionId = import.meta.env.VITE_BLUEPRINT_VERSION_ID?.trim();
   const basePath = `${normalized}/api/v1/${encodeURIComponent(tenantId)}/actions/blueprints/${encodeURIComponent(actionBlueprintId)}`;
 
-  return blueprintVersionId
-    ? [`${basePath}/${encodeURIComponent(blueprintVersionId)}/graph`, `${basePath}/graph`]
-    : [`${basePath}/graph`];
+  return [`${basePath}/graph`];
 }
 
 function resolveEndpointCandidates() {
@@ -389,7 +386,7 @@ export async function fetchJourneyGraph(): Promise<JourneyGraphLoadResult> {
       data: MOCK_JOURNEY_GRAPH,
       source: 'mock',
       notice:
-        'Using bundled challenge data. Set VITE_JOURNEY_GRAPH_URL, or set VITE_API_BASE_URL plus blueprint env vars to hit the challenge server or the versioned Core API graph endpoint.',
+        'Using bundled challenge data. Set VITE_JOURNEY_GRAPH_URL, or set VITE_API_BASE_URL plus the challenge server env vars to hit the mock graph endpoint.',
     };
   }
 

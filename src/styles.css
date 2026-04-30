@@ -68,8 +68,8 @@ button {
 }
 
 .modal-grid {
-  grid-template-columns: 1fr 260px;
-  margin: 16px 0;
+  grid-template-columns: 1fr;
+  min-height: 0;
 }
 
 .row {
@@ -97,7 +97,7 @@ button {
 .item,
 .input,
 .button,
-.toggle,
+.switch,
 .notice,
 .pill {
   border: 1px solid #d9d9d9;
@@ -111,7 +111,7 @@ button {
 
 .item,
 .button,
-.toggle {
+.switch {
   padding: 10px 12px;
   background: #fff;
   color: #111;
@@ -137,7 +137,7 @@ button {
 
 .item--active,
 .button--primary,
-.toggle--on {
+.switch--on {
   background: #111;
   color: #fff;
   border-color: #111;
@@ -188,6 +188,85 @@ button {
   overflow-wrap: anywhere;
 }
 
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 999px;
+  background: #f5f5f5;
+  padding: 6px 8px;
+}
+
+.field-row--empty {
+  background: #fff;
+  border-style: dashed;
+}
+
+.field-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  padding: 0;
+  text-align: left;
+}
+
+.field-row__main:disabled {
+  cursor: not-allowed;
+  color: #666;
+}
+
+.field-row__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.field-row__remove {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #d9d9d9;
+  color: #111;
+  padding: 0;
+  line-height: 1;
+}
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #e5e5e5;
+}
+
+.switch__thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.switch--on {
+  justify-content: flex-end;
+  background: #111;
+}
+
 .notice,
 .scroll {
   overflow: auto;
@@ -200,10 +279,53 @@ button {
   background: rgba(0, 0, 0, 0.2);
   display: grid;
   place-items: center;
+  overflow: auto;
 }
 
 .modal {
   width: min(900px, 100%);
+  max-height: calc(100vh - 48px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 16px;
+}
+
+.modal .scroll {
+  min-height: 0;
+  max-height: 100%;
+}
+
+.modal .scroll {
+  padding-right: 4px;
+}
+
+.modal-section {
+  gap: 8px;
+}
+
+.modal-section__title {
+  font-size: 14px;
+}
+
+.tree-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.tree-toggle__icon {
+  width: 12px;
+  flex-shrink: 0;
+}
+
+.tree-options {
+  gap: 8px;
+  padding-left: 28px;
+}
+
+.tree-option {
+  font-weight: 400;
 }
 
 h1,

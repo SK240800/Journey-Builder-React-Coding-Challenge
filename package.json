@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "dev:challenge": "vite --mode challenge",
-    "dev:sandbox": "vite --mode sandbox",
     "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
     "preview": "vite preview",
     "test": "vitest run"

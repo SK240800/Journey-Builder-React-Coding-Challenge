@@ -3,9 +3,6 @@ import type { FormField, JourneyForm } from '../types';
 
 interface SelectedFormPanelProps {
   form: JourneyForm;
-  mappedCount: number;
-  source: 'mock' | 'remote';
-  upstreamCount: number;
   onClearMapping: (fieldId: string) => void;
   onOpenMapping: (field: FormField) => void;
   onTogglePrefill: () => void;
@@ -13,9 +10,6 @@ interface SelectedFormPanelProps {
 
 export function SelectedFormPanel({
   form,
-  mappedCount,
-  source,
-  upstreamCount,
   onClearMapping,
   onOpenMapping,
   onTogglePrefill,
@@ -23,30 +17,27 @@ export function SelectedFormPanel({
   return (
     <section className="panel">
       <div className="row">
-        <div>
-          <h2>{form.name}</h2>
-          <p className="muted">{form.description}</p>
-        </div>
+        <h2>{form.name}</h2>
 
-        <button
-          aria-label={`Toggle prefill for ${form.name}`}
-          aria-pressed={form.prefillEnabled}
-          className={`toggle${form.prefillEnabled ? ' toggle--on' : ''}`}
-          onClick={onTogglePrefill}
-          type="button"
-        >
-          {form.prefillEnabled ? 'Prefill on' : 'Prefill off'}
-        </button>
+        <div className="toggle-wrap">
+          <span className="small">Prefill</span>
+          <button
+            aria-checked={form.prefillEnabled}
+            aria-label={`Toggle prefill for ${form.name}`}
+            className={`switch${form.prefillEnabled ? ' switch--on' : ''}`}
+            onClick={onTogglePrefill}
+            role="switch"
+            type="button"
+          >
+            <span className="switch__thumb" />
+          </button>
+        </div>
       </div>
 
-      <p className="muted">
-        {form.fields.length} fields · {mappedCount} mapped · {upstreamCount} upstream · {source} data
-      </p>
-
-      <div className="grid">
+      <div className="stack">
         {form.fields.map((field) => (
           <FieldCard
-            disabled={!form.prefillEnabled}
+            canMap={form.prefillEnabled}
             field={field}
             key={field.id}
             mapping={form.prefill[field.id]}

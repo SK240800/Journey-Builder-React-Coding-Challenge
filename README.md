@@ -10,7 +10,7 @@ Why this is the main path:
 
 - It matches the coding challenge requirement to call the mock graph endpoint
 - It exercises the real fetch and response-normalization flow
-- It is easier for a reviewer to run than the sandbox API
+- It is easy for a reviewer to run locally
 
 If the mock server is not running, the app falls back to bundled fixture data so the UI still loads.
 
@@ -73,7 +73,6 @@ Preset modes:
 
 ```bash
 npm run dev:challenge
-npm run dev:sandbox
 ```
 
 3. Run tests:
@@ -88,7 +87,7 @@ npm test
 npm run build
 ```
 
-## Remote mock server
+## Challenge server config
 
 The app will fall back to bundled fixture data unless one of these environment variables is set:
 
@@ -96,19 +95,12 @@ The app will fall back to bundled fixture data unless one of these environment v
 - `VITE_API_BASE_URL`
 - `VITE_TENANT_ID`
 - `VITE_ACTION_BLUEPRINT_ID`
-- `VITE_BLUEPRINT_VERSION_ID`
-
-If `VITE_API_BASE_URL` is used, the app now supports both:
-
-- the challenge server route: `/api/v1/{tenant}/actions/blueprints/{id}/graph`
-- the versioned Core API route: `/api/v1/{tenant}/actions/blueprints/{action_blueprint_id}/{blueprint_version_id}/graph`
 
 An example file is included at [`.env.example`](/Users/sk/Desktop/Avantos pj/.env.example).
 
-Two preset env files are included as well:
+One preset env file is included as well:
 
 - [`.env.challenge`](/Users/sk/Desktop/Avantos pj/.env.challenge): exact values for the public `frontendchallengeserver` sample graph
-- [`.env.sandbox`](/Users/sk/Desktop/Avantos pj/.env.sandbox): sandbox placeholder/example values for the versioned Core API route
 
 ### Local challenge server
 
@@ -129,27 +121,11 @@ This uses:
 - `VITE_API_BASE_URL=http://localhost:3000`
 - `VITE_TENANT_ID=1`
 - `VITE_ACTION_BLUEPRINT_ID=bp_01jk766tckfwx84xjcxazggzyc`
-- `VITE_BLUEPRINT_VERSION_ID=` (empty on purpose for the non-versioned challenge server route)
-
-### Sandbox mode
-
-Use:
-
-```bash
-npm run dev:sandbox
-```
-
-The docs confirm the sandbox route shape is:
-
-- `/api/v1/{tenant_id}/actions/blueprints/{action_blueprint_id}/{blueprint_version_id}/graph`
-
-The values in [`.env.sandbox`](/Users/sk/Desktop/Avantos pj/.env.sandbox) are placeholders copied from example docs. Replace them with real sandbox values before expecting a successful remote fetch.
 
 ## Fallback behavior
 
 - `npm run dev:challenge` is the preferred submission path
 - `npm run dev` works with bundled fixture data even if no backend is running
-- `npm run dev:sandbox` is optional and meant for a more production-like API path
 
 ## Real payload handling
 

@@ -16,11 +16,13 @@ export function MappingModal({
 }) {
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState('');
+  const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
 
   useEffect(() => {
     if (isOpen) {
       setQuery('');
       setSelectedId('');
+      setExpandedGroups([]);
     }
   }, [isOpen, field?.id]);
 
@@ -34,6 +36,7 @@ export function MappingModal({
       groups: section.groups
         .map((group) => ({
           ...group,
+          treeId: `${section.id}:${group.id}`,
           options: group.options.filter((option) =>
             `${group.label} ${option.pathLabel}`.toLowerCase().includes(query.trim().toLowerCase()),
           ),
@@ -41,8 +44,16 @@ export function MappingModal({
         .filter((group) => group.options.length),
     }))
     .filter((section) => section.groups.length);
+  const visibleGroupIds = filtered.flatMap((section) => section.groups.map((group) => group.treeId));
   const options = filtered.flatMap((section) => section.groups.flatMap((group) => group.options));
   const selected = options.find((option) => option.id === selectedId);
+  const showExpandedGroups = query.trim().length > 0 ? visibleGroupIds : expandedGroups;
+
+  function toggleGroup(groupId: string) {
+    setExpandedGroups((current) =>
+      current.includes(groupId) ? current.filter((id) => id !== groupId) : [...current, groupId],
+    );
+  }
 
   return (
     <div className="backdrop" role="presentation">
@@ -52,8 +63,8 @@ export function MappingModal({
             <h3>{field.label}</h3>
             <p className="muted">Choose a source field.</p>
           </div>
-          <button aria-label="Close modal" className="button" onClick={onClose} type="button">
-            Close
+          <button aria-label="Close modal" className="field-row__remove" onClick={onClose} type="button">
+            X
           </button>
         </div>
 
@@ -69,39 +80,41 @@ export function MappingModal({
           <div className="stack scroll">
             {filtered.length ? (
               filtered.map((section) => (
-                <div className="group" key={section.id}>
-                  <strong>{section.label}</strong>
+                <div className="group modal-section" key={section.id}>
+                  <strong className="modal-section__title">{section.label}</strong>
                   {section.groups.map((group) => (
-                    <div className="stack" key={`${section.id}:${group.id}`}>
-                      <span className="muted small">{group.label}</span>
-                      {group.options.map((option) => (
-                        <button
-                          aria-label={`Pick ${option.pathLabel}`}
-                          className={`item${selectedId === option.id ? ' item--active' : ''}`}
-                          key={option.id}
-                          onClick={() => setSelectedId(option.id)}
-                          type="button"
-                        >
-                          {option.pathLabel}
-                        </button>
-                      ))}
+                    <div className="stack" key={group.treeId}>
+                      <button
+                        aria-expanded={showExpandedGroups.includes(group.treeId)}
+                        className="item tree-toggle"
+                        onClick={() => toggleGroup(group.treeId)}
+                        type="button"
+                      >
+                        <span className="tree-toggle__icon">{showExpandedGroups.includes(group.treeId) ? '▾' : '▸'}</span>
+                        <span>{group.label}</span>
+                      </button>
+
+                      {showExpandedGroups.includes(group.treeId) ? (
+                        <div className="stack tree-options">
+                          {group.options.map((option) => (
+                            <button
+                              aria-label={`Pick ${option.pathLabel}`}
+                              className={`item tree-option${selectedId === option.id ? ' item--active' : ''}`}
+                              key={option.id}
+                              onClick={() => setSelectedId(option.id)}
+                              type="button"
+                            >
+                              {option.field.label}
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                   ))}
                 </div>
               ))
             ) : (
               <p className="muted">No matching fields.</p>
-            )}
-          </div>
-
-          <div className="card">
-            <strong>{selected?.pathLabel ?? 'No source selected'}</strong>
-            {selected ? (
-              <p className="small">
-                {selected.providerLabel} · {selected.groupLabel} · {selected.field.type}
-              </p>
-            ) : (
-              <p className="small">Select a field to continue.</p>
             )}
           </div>
         </div>
@@ -116,7 +129,7 @@ export function MappingModal({
             onClick={() => selected && onSelect(selected)}
             type="button"
           >
-            Use source
+            Select
           </button>
         </div>
       </section>

@@ -32,12 +32,32 @@ describe('App', () => {
       expect(screen.getByRole('heading', { name: 'Form D' })).toBeInTheDocument();
     });
 
-    await user.click(screen.getAllByRole('button', { name: 'Map field' })[1]!);
+    await user.click(screen.getByRole('button', { name: 'Map dynamic_object' }));
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Form B/ }));
 
     await user.click(screen.getByRole('button', { name: 'Pick Form B.dynamic_object' }));
-    await user.click(screen.getByRole('button', { name: 'Use source' }));
+    await user.click(screen.getByRole('button', { name: 'Select' }));
 
-    expect(await screen.findByText('Form B.dynamic_object')).toBeInTheDocument();
+    expect(await screen.findByText('dynamic_object: Form B.dynamic_object')).toBeInTheDocument();
+  });
+
+  it('shows source groups as collapsed tree items before expansion', async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(await screen.findByRole('button', { name: 'Map dynamic_checkbox_group' }));
+
+    const dialog = screen.getByRole('dialog');
+    const formBGroup = within(dialog).getByRole('button', { name: /Form B/ });
+
+    expect(formBGroup).toHaveAttribute('aria-expanded', 'false');
+    expect(within(dialog).queryByRole('button', { name: 'Pick Form B.button' })).not.toBeInTheDocument();
+
+    await user.click(formBGroup);
+
+    expect(formBGroup).toHaveAttribute('aria-expanded', 'true');
+    expect(within(dialog).getByRole('button', { name: 'Pick Form B.button' })).toBeInTheDocument();
   });
 
   it('clears an existing mapping', async () => {
@@ -45,29 +65,28 @@ describe('App', () => {
 
     render(<App />);
 
-    const clearButton = await screen.findByLabelText('Clear mapping for email');
-    const emailCard = clearButton.closest('.card') as HTMLElement | null;
+    const clearButton = await screen.findByLabelText('Remove mapping for email');
+    const emailCard = clearButton.closest('.field-row') as HTMLElement | null;
 
     expect(emailCard).not.toBeNull();
     await user.click(clearButton);
 
     expect(screen.queryByText('Form A.email')).not.toBeInTheDocument();
-    expect(within(emailCard!).getByText('No mapping selected.')).toBeInTheDocument();
-    expect(within(emailCard!).getByRole('button', { name: 'Map field' })).toBeInTheDocument();
+    expect(within(emailCard!).getByRole('button', { name: 'Map email' })).toBeInTheDocument();
   });
 
-  it('toggles prefill off and disables field actions', async () => {
+  it('toggles prefill off, allows clear, and blocks new mapping changes', async () => {
     const user = userEvent.setup();
 
     render(<App />);
 
-    const toggle = await screen.findByLabelText('Toggle prefill for Form D');
+    const toggle = await screen.findByRole('switch', { name: 'Toggle prefill for Form D' });
     await user.click(toggle);
 
-    expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    expect(toggle).toHaveTextContent('Prefill off');
-    expect(screen.getAllByRole('button', { name: 'Map field' })[0]).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Edit mapping' })).toBeDisabled();
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('button', { name: 'Map dynamic_checkbox_group' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Edit mapping for email' })).toBeDisabled();
+    expect(screen.getByLabelText('Remove mapping for email')).toBeEnabled();
   });
 
   it('filters modal options from the search input', async () => {
@@ -75,7 +94,7 @@ describe('App', () => {
 
     render(<App />);
 
-    await user.click((await screen.findAllByRole('button', { name: 'Map field' }))[1]!);
+    await user.click(await screen.findByRole('button', { name: 'Map dynamic_object' }));
     await user.type(screen.getByPlaceholderText('Search fields'), 'dynamic_object');
 
     expect(screen.getByRole('button', { name: 'Pick Form B.dynamic_object' })).toBeInTheDocument();
@@ -87,7 +106,7 @@ describe('App', () => {
 
     render(<App />);
 
-    await user.click((await screen.findAllByRole('button', { name: 'Map field' }))[0]!);
+    await user.click(await screen.findByRole('button', { name: 'Map dynamic_checkbox_group' }));
     await user.type(screen.getByPlaceholderText('Search fields'), 'no-such-field');
 
     expect(screen.getByText('No matching fields.')).toBeInTheDocument();

@@ -5,7 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_JOURNEY_GRAPH_URL?: string;
   readonly VITE_TENANT_ID?: string;
   readonly VITE_ACTION_BLUEPRINT_ID?: string;
-  readonly VITE_BLUEPRINT_VERSION_ID?: string;
 }
 
 interface ImportMeta {

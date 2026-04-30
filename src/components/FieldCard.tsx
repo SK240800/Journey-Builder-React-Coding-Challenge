@@ -3,44 +3,35 @@ import type { FormField, FormPrefillMapping } from '../types';
 export function FieldCard({
   field,
   mapping,
-  disabled,
+  canMap,
   onMap,
   onClear,
 }: {
   field: FormField;
   mapping: FormPrefillMapping | null | undefined;
-  disabled: boolean;
+  canMap: boolean;
   onMap: () => void;
   onClear: () => void;
 }) {
   return (
-    <article className="card">
-      <div className="row field-header">
-        <div className="field-copy">
-          <strong className="field-name">{field.label}</strong>
-          <div className="muted small">{field.type}</div>
-        </div>
-        <span className="pill">{mapping ? 'Mapped' : 'Empty'}</span>
-      </div>
+    <article className={`field-row${mapping ? ' field-row--mapped' : ''}${!mapping ? ' field-row--empty' : ''}`}>
+      <button
+        aria-label={mapping ? `Edit mapping for ${field.label}` : `Map ${field.label}`}
+        className="field-row__main"
+        disabled={!canMap}
+        onClick={onMap}
+        type="button"
+      >
+        <span className="field-row__text">
+          {mapping ? `${field.label}: ${mapping.pathLabel}` : field.label}
+        </span>
+      </button>
 
-      <p className="small field-text">{mapping?.pathLabel ?? 'No mapping selected.'}</p>
-
-      <div className="row row--gap">
-        <button className="button" disabled={disabled} onClick={onMap} type="button">
-          {mapping ? 'Edit mapping' : 'Map field'}
+      {mapping ? (
+        <button aria-label={`Remove mapping for ${field.label}`} className="field-row__remove" onClick={onClear} type="button">
+          X
         </button>
-        {mapping ? (
-          <button
-            aria-label={`Clear mapping for ${field.label}`}
-            className="button"
-            disabled={disabled}
-            onClick={onClear}
-            type="button"
-          >
-            Clear
-          </button>
-        ) : null}
-      </div>
+      ) : null}
     </article>
   );
 }

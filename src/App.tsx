@@ -11,7 +11,6 @@ export default function App() {
     error,
     formList,
     isLoading,
-    mappedCount,
     openMapping,
     result,
     saveMapping,
@@ -19,7 +18,6 @@ export default function App() {
     selectForm,
     sourceSections,
     togglePrefill,
-    upstreamCount,
   } = useJourneyBuilder();
 
   if (isLoading) {
@@ -34,13 +32,12 @@ export default function App() {
     <main className="page">
       <header className="header">
         <h1>Journey Builder</h1>
-        <p className="muted">Pick a form and map its downstream fields.</p>
+        <p className="muted">Pick a form and configure how its fields are prefilled.</p>
         {result.notice ? <p className="notice">{result.notice}</p> : null}
       </header>
 
       <section className="layout">
         <FormList
-          edges={result.data.edges}
           forms={formList}
           onSelect={selectForm}
           selectedFormId={selectedForm.id}
@@ -48,12 +45,9 @@ export default function App() {
 
         <SelectedFormPanel
           form={selectedForm}
-          mappedCount={mappedCount}
           onClearMapping={clearMapping}
           onOpenMapping={openMapping}
           onTogglePrefill={togglePrefill}
-          source={result.source}
-          upstreamCount={upstreamCount}
         />
       </section>
 
